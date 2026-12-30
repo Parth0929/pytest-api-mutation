@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What your tests would miss</title>
-<meta name="claude:search" content="A report on how well automated API tests check the replies they get. It lists tests that pass whatever the API returns, then each part of each reply marked as checked, presence only or not checked, with a filter. White page with red, slate and pale blue panels.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#50585d,#a9b8c0);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#b9c8d0,#3a4c56);--red:light-dark(#c9100a,#ff7a70);--slate:light-dark(#2e6f8e,#83c3e0)}
@@ -45,11 +44,16 @@ const rest = [...Object.entries(data.skipped), ...Object.entries(data.capped).ma
 $('rest').hidden = !rest.length;
 $('rest-list').innerHTML = rest.map(([test, why]) => row(test, why)).join('');
 function draw() {
-  const only = $('missed').checked;
-  $('places').innerHTML = Object.entries(data.endpoints).map(([place, parts]) => {
-    const shown = Object.entries(parts).filter(([, state]) => !only || state !== 'checked');
-    return shown.length ? `<h3>${esc(place)}</h3><ul>${shown.map(([part, state]) => row(part, state, LOOK[state])).join('')}</ul>` : '';
-  }).join('') || '<p>Nothing is missed.</p>';
+  
+const only = $('missed').checked;
+  
+$('places').innerHTML = Object.entries(data.endpoints).map(([place, parts]) => {
+    
+const shown = Object.entries(parts).filter(([, state]) => !only || state !== 'checked');
+    
+return shown.length ? `<h3>${esc(place)}</h3><ul>${shown.map(([part, state]) => row(part, state, LOOK[state])).join('')}</ul>` : '';
+  
+}).join('') || '<p>Nothing is missed.</p>';
 }
 $('missed').addEventListener('change', draw);
 draw();
