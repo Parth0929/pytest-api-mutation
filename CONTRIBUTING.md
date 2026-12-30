@@ -1,7 +1,7 @@
 # Contributing
 
 Bug reports and ideas are welcome. For a bug, please include the test that shows it and
-the output of `pytest --tamper`.
+the output of `pytest --api-mutation`.
 
 To work on the code:
 

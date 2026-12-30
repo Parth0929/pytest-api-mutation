@@ -1,13 +1,14 @@
-# pytest-tamper
+# pytest-api-mutation
 
-Your API tests pass. Would they still pass if the API were wrong?
+**Mutation testing for API tests.** Your API tests pass. Would they still pass if the API
+were wrong?
 
 This pytest plugin breaks the JSON replies that your tests receive, one fault at a time,
 and runs each test again. If a test still passes when the price is wrong, nothing is
 checking the price.
 
 ```
-pytest --tamper
+pytest --api-mutation
 ```
 
 ```
@@ -38,7 +39,7 @@ It needs Python 3.10 or newer and pytest 8 or newer. It works with:
 
 ```
 pip install ".[dev]"
-pytest example --tamper --tamper-html=report.html
+pytest example --api-mutation --api-mutation-html=report.html
 ```
 
 All three tests pass. Open `report.html` to see what they miss.
@@ -62,19 +63,19 @@ database or a file, does happen again each time.
 
 | Option | Meaning |
 | --- | --- |
-| `--tamper` | Turn it on |
-| `--tamper-live` | Send the requests again on each run. Use it only for mocks, an app under test in the same process, or an API where repeated requests are safe |
-| `--tamper-max N` | Faults to try per test (50) |
-| `--tamper-fail-under PCT` | Fail if less than this share of parts is checked |
-| `--tamper-html FILE`, `--tamper-json FILE` | Write a report |
+| `--api-mutation` | Turn it on |
+| `--api-mutation-live` | Send the requests again on each run. Use it only for mocks, an app under test in the same process, or an API where repeated requests are safe |
+| `--api-mutation-max N` | Faults to try per test (50) |
+| `--api-mutation-fail-under PCT` | Fail if less than this share of parts is checked |
+| `--api-mutation-html FILE`, `--api-mutation-json FILE` | Write a report |
 
 ## Limits
 
 - Not every field needs a test. Use the list to find surprises, not to reach 100%.
 - Only the first entry of a list is changed.
 - Tests that make a new random URL on each run, or that insist on their mock being
-  called, can't be replayed. They are listed, and may work with `--tamper-live`.
-- Tests of your own app that check the database after a request also need `--tamper-live`,
+  called, can't be replayed. They are listed, and may work with `--api-mutation-live`.
+- Tests of your own app that check the database after a request also need `--api-mutation-live`,
   because a replay doesn't reach the app.
 - Streamed replies, `aiohttp` and `urllib` are not covered yet.
 - It works with `pytest-xdist`. It can't be combined with `--pdb` and hasn't been tested

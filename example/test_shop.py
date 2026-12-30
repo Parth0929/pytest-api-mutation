@@ -1,4 +1,4 @@
-"""All of these tests pass. Run `pytest example --tamper` to see what they miss."""
+"""All of these tests pass. Run `pytest example --api-mutation` to see what they miss."""
 
 import pytest
 from fastapi.testclient import TestClient

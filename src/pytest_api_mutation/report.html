@@ -41,7 +41,7 @@ $('bar').style.width = `${data.total ? 100 * data.checked / data.total : 0}%`;
 const blind = Object.entries(data.blind_tests);
 $('blind').hidden = !blind.length;
 $('blind-list').innerHTML = blind.map(([test, n]) => row(test, `${n} faults, none noticed`, 'bad')).join('');
-const rest = [...Object.entries(data.skipped), ...Object.entries(data.capped).map(([test, n]) => [test, `stopped with ${n} faults left, see --tamper-max`])];
+const rest = [...Object.entries(data.skipped), ...Object.entries(data.capped).map(([test, n]) => [test, `stopped with ${n} faults left, see --api-mutation-max`])];
 $('rest').hidden = !rest.length;
 $('rest-list').innerHTML = rest.map(([test, why]) => row(test, why)).join('');
 function draw() {

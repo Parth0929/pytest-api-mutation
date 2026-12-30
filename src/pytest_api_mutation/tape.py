@@ -17,7 +17,7 @@ from .faults import STATUS, Fault
 
 OFF, RECORD, REPLAY, LIVE = "off", "record", "replay", "live"
 # The library whose call is running, so that the calls it makes for redirects are not counted.
-_inside = ContextVar("pytest_tamper_inside", default="")
+_inside = ContextVar("pytest_api_mutation_inside", default="")
 
 
 class NotRecorded(Exception):
@@ -66,14 +66,14 @@ class Tape:
             if number not in self.used and (entry.method, entry.url) == (method, url):
                 self.used.append(number)
                 hit = number == self.target
-                return _tampered(entry.response, self.fault) if hit else _copy(entry.response)
+                return _damaged(entry.response, self.fault) if hit else _copy(entry.response)
         raise NotRecorded(f"{method} {url}")
 
     def after_live(self, response: Any) -> Any:
         if not self.in_test:
             return response
         self.calls += 1
-        return _tampered(response, self.fault) if self.calls - 1 == self.target else response
+        return _damaged(response, self.fault) if self.calls - 1 == self.target else response
 
 
 def _family(response: Any) -> str:
@@ -131,7 +131,7 @@ def _rebuild(response: Any, status: int, content: bytes) -> Any:
     return new
 
 
-def _tampered(response: Any, fault: Fault | None) -> Any:
+def _damaged(response: Any, fault: Fault | None) -> Any:
     if fault is None:
         return _copy(response)
     status = 500 if fault.kind == STATUS else response.status_code

@@ -49,7 +49,7 @@ HEAD = "import os, pytest\nURL = os.environ['API']\n"
 
 def run(pytester, source, *options):
     pytester.makepyfile(HEAD + source)
-    done = pytester.runpytest_subprocess("--tamper", "--tamper-json=out.json", *options)
+    done = pytester.runpytest_subprocess("--api-mutation", "--api-mutation-json=out.json", *options)
     path = pytester.path / "out.json"
     return done, json.loads(path.read_text()) if path.exists() else None
 
@@ -152,7 +152,7 @@ def test_new():
 """
     done, out = run(pytester, source)
     assert out["total"] == 0 and len(out["skipped"]) == 1 and api.hits == 1
-    done, out = run(pytester, source, "--tamper-live")
+    done, out = run(pytester, source, "--api-mutation-live")
     assert out["endpoints"]["GET /users/{id}"]["$.id"] == "checked" and api.hits > 5
 
 
@@ -185,7 +185,7 @@ def test_respx():
     assert out["endpoints"]["GET /x"]["$.b"] == "not checked"
     # This mock insists on being called, which a replay does not do.
     assert list(out["skipped"]) == ["test_mocked_responses_work.py::test_respx"]
-    done, out = run(pytester, source, "--tamper-live")
+    done, out = run(pytester, source, "--api-mutation-live")
     assert out["endpoints"]["GET /y"]["$[].c"] == "checked" and out["skipped"] == {}
 
 
@@ -231,9 +231,9 @@ import requests
 def test_user():
     assert requests.get(URL + "/users/7").json()["id"] == 7
 """
-    assert run(pytester, source, "--tamper-fail-under=20")[0].ret == 0
-    assert run(pytester, source, "--tamper-fail-under=21")[0].ret == 1
-    _, out = run(pytester, source, "--tamper-max=3")
+    assert run(pytester, source, "--api-mutation-fail-under=20")[0].ret == 0
+    assert run(pytester, source, "--api-mutation-fail-under=21")[0].ret == 1
+    _, out = run(pytester, source, "--api-mutation-max=3")
     assert list(out["capped"].values()) == [6]
 
 
@@ -256,7 +256,7 @@ def test_user():
 """)
     done = pytester.runpytest_subprocess()
     done.assert_outcomes(passed=1)
-    done.stdout.no_fnmatch_line("*tamper: what*")
+    done.stdout.no_fnmatch_line("*api mutation: what*")
     assert api.hits == 1
 
 
@@ -294,7 +294,7 @@ def test_proxy():
     _, out = run(pytester, source)
     assert out["endpoints"] == {"GET /proxy": {"$.name": "checked", "status code": "not checked"}}
     assert api.hits == 1
-    _, out = run(pytester, source, "--tamper-live")
+    _, out = run(pytester, source, "--api-mutation-live")
     assert out["endpoints"]["GET /users/{id}"]["$.name"] == "checked"
 
 

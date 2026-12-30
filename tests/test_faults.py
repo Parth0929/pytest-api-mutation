@@ -1,5 +1,5 @@
-from pytest_tamper.faults import CHANGED, EMPTIED, REMOVED, STATUS, Fault, faults_for
-from pytest_tamper.results import CHECKED, MISSED, PRESENCE, Results, endpoint
+from pytest_api_mutation.faults import CHANGED, EMPTIED, REMOVED, STATUS, Fault, faults_for
+from pytest_api_mutation.results import CHECKED, MISSED, PRESENCE, Results, endpoint
 
 
 def test_every_part_of_a_response_gets_faults():
