@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-tamper"
+version = "0.1.0"
+description = "Breaks the API responses your tests receive, one fault at a time, and shows which faults no test notices"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pytest>=8"]
+classifiers = ["Framework :: Pytest", "Topic :: Software Development :: Testing"]
+
+[project.optional-dependencies]
+dev = ["requests", "httpx", "httpx2", "responses", "respx", "pytest-xdist", "pytest-asyncio", "fastapi", "django", "djangorestframework", "flask"]
+
+[project.entry-points.pytest11]
+tamper = "pytest_tamper.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pytest_tamper = ["report.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
