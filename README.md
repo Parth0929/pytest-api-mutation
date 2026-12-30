@@ -26,7 +26,7 @@ such as tests written by an AI assistant, which can look thorough and check litt
 ## Install
 
 ```
-pip install .
+pip install pytest-api-mutation
 ```
 
 It needs Python 3.10 or newer and pytest 8 or newer. It works with:
