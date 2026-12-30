@@ -88,9 +88,9 @@ This one changes the data coming in, so it also works when you test an API whose
 you don't have. [Schemathesis](https://github.com/schemathesis/schemathesis) tests the
 API itself; this tests your tests.
 
-## Authorship
+## License and authorship
 
-Started by Parth, a QA automation tester. The first version was written by Claude, an AI
-assistant, at Parth's request.
+MIT license. Copyright (c) 2026 Partheshkumar Patel.
 
-A license has not been chosen yet.
+Started and maintained by Partheshkumar Patel, a QA automation tester. The first version
+was written by Claude, an AI assistant, at Partheshkumar's request.

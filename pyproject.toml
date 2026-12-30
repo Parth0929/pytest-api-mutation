@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,9 @@ name = "pytest-api-mutation"
 version = "0.1.0"
 description = "Mutation testing for API tests: changes the JSON replies your pytest tests receive and shows which mistakes they miss"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Partheshkumar Patel" }]
 requires-python = ">=3.10"
 dependencies = ["pytest>=8"]
 keywords = ["pytest", "api testing", "mutation testing", "test quality", "requests", "httpx", "fastapi", "django", "flask"]
